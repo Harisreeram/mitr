@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Noto Sans Kannada", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Kannada", ui-sans-serif, system-ui, sans-serif;
+  --font-kannada: "Noto Sans Kannada", "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #0f172a;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-kannada {
+    font-family: var(--font-kannada);
+  }
+}
+
+/* Tactile Duolingo-inspired raised button depth using compositor-safe transform */
+.btn-tactile-emerald {
+  background-color: #059669;
+  color: #ffffff;
+  box-shadow: 0 4px 0 #047857;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-tactile-emerald:hover:not(:disabled) {
+  background-color: #10b981;
+}
+
+.btn-tactile-emerald:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #047857;
+}
+
+.btn-tactile-marigold {
+  background-color: #d97706;
+  color: #ffffff;
+  box-shadow: 0 4px 0 #b45309;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-tactile-marigold:hover:not(:disabled) {
+  background-color: #f59e0b;
+}
+
+.btn-tactile-marigold:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #b45309;
+}
+
+.btn-tactile-danger {
+  background-color: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 4px 0 #b91c1c;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-tactile-danger:hover:not(:disabled) {
+  background-color: #ef4444;
+}
+
+.btn-tactile-danger:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #b91c1c;
+}
+
+.btn-tactile-neutral {
+  background-color: #ffffff;
+  color: #0f172a;
+  border: 1.5px solid #cbd5e1;
+  box-shadow: 0 3px 0 #e2e8f0;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-tactile-neutral:hover:not(:disabled) {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.btn-tactile-neutral:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #e2e8f0;
+}
+
+.node-tactile-active {
+  box-shadow: 0 6px 0 #047857;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.node-tactile-active:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #047857;
+}
+
+.node-tactile-active:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #047857;
+}
+
+.node-tactile-done {
+  box-shadow: 0 6px 0 #b45309;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.node-tactile-done:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #b45309;
+}
+
+.node-tactile-done:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #b45309;
+}
+
+.node-tactile-locked {
+  box-shadow: 0 5px 0 #cbd5e1;
+}
+
+@keyframes shake-subtle {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: shake-subtle 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.92); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-pop-in {
+  animation: pop-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes slide-up-panel {
+  0% { transform: translateY(16px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.animate-slide-up {
+  animation: slide-up-panel 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 3.4s ease-in-out infinite;
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-16px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(220px) rotate(420deg); opacity: 0; }
+}
+
+.animate-confetti {
+  animation: confetti-fall 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shake,
+  .animate-pop-in,
+  .animate-slide-up,
+  .animate-float-gentle,
+  .animate-confetti {
+    animation: none !important;
+  }
+  .btn-tactile-emerald,
+  .btn-tactile-marigold,
+  .btn-tactile-danger,
+  .btn-tactile-neutral,
+  .node-tactile-active,
+  .node-tactile-done {
+    transition: none !important;
+  }
+}

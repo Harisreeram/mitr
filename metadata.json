@@ -1,0 +1,6 @@
+{
+  "name": "Kannada Mitra",
+  "description": "An interactive Duolingo-inspired Kannada language learning companion with offline static caching and temporary session-only progress storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
